@@ -27,10 +27,10 @@ export function fog(kind, names) {
     } else inner = `<path class="lip" transform="translate(1.5 2)" d="${all}"/><path class="ink" d="${all}"/>`
     // where a finger lifted, the water gathers and runs
     const last = strokes.at(-1).d.match(/([\d.-]+) ([\d.-]+)$/), dx = +last[1], dy = +last[2]
-    if (i < 5) inner += `<path class="run" style="animation-delay:${i * 1.7}s" d="M${dx} ${dy}q2 ${size * .4} -1 ${size * (.7 + (i % 3) * .25)}"/>`
+    if (i < 5) inner += `<path class="run${i ? '' : ' first'}" style="animation-delay:${i * 1.7}s" d="M${dx} ${dy}q2 ${size * .4} -1 ${size * (.7 + (i % 3) * .25)}"/>`
     body += `<g transform="rotate(${lean} ${x} ${y})" stroke-width="${pen.toFixed(1)}" opacity="${faded}">${inner}</g>`
   })
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><title>Morning at the train window. Names are written in the fog on the glass.</title><style>path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#3f5f8c;opacity:.62}.lip{stroke:#fff;opacity:.5}.run{stroke:#31507c;stroke-opacity:.4;stroke-width:3;stroke-dasharray:200;animation:run 9s ease-in infinite}@keyframes run{0%,35%{stroke-dashoffset:200}80%,100%{stroke-dashoffset:0}}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important;stroke-dasharray:none!important}}</style><image href="data:image/webp;base64,${back}" width="${w}" height="${h}"/>${body}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><title>Morning at the train window. Names are written in the fog on the glass.</title><style>path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#3f5f8c;opacity:.62}.lip{stroke:#fff;opacity:.5}.run{stroke:#31507c;stroke-opacity:.4;stroke-width:3;stroke-dasharray:200;animation:run 9s ease-in infinite}@keyframes run{0%,35%{stroke-dashoffset:200}80%,100%{stroke-dashoffset:0}}.first{animation:first 14s ease-in infinite}@keyframes first{0%,32%{stroke-dashoffset:200;opacity:1}60%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important;stroke-dasharray:none!important}}</style><image href="data:image/webp;base64,${back}" width="${w}" height="${h}"/>${body}</svg>`
 }
 /** The same picture held still: a browser does not tell a picture that its reader wants less motion. */
 export const calm = (svg) => svg.replace('@media(prefers-reduced-motion:reduce)', '@media all')
