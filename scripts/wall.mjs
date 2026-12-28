@@ -6,7 +6,7 @@ export const FONTS = `@font-face{font-family:M;src:url(data:font/woff2;base64,${
 export const hash = (x, y, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s) }
 
 // j to m the fog he shines through, middle to edge, e eyes, f a dark screen, 1-4 contribution levels
-const both = { j: '#3d42cf', k: '#2c31a8', l: '#211f78', e: '#ede9fe', f: '#0e0c22' }
+const both = { j: '#3d42cf', k: '#2c31a8', l: '#211f78', e: '#ede9fe', r: '#ff6b8b', h: '#5a5cea', f: '#0e0c22' }
 export const INK = {
   dark: { ...both, 0: 'rgba(120,140,180,.13)', m: '#1b1a4d', u: '#4a5478', 1: '#25256e', 2: '#383ab0', 3: '#5a5cea', 4: '#a39cff', p: '#dfe6f5', i: '#8290ad', t: '#5fd0c6', y: '#ffc861', b: '#4c8dff', s: '#17203a', w: '#ffffff', text: '#f0f3fa', soft: '#a9b4c8', link: '#a39cff' },
   light: { ...both, 0: 'rgba(80,100,140,.11)', j: '#2a2a9c', k: '#3839b6', l: '#5557d2', m: '#a4a6ef', u: '#6d7894', 1: '#d3d3fa', 2: '#a5a6f3', 3: '#6a6cec', 4: '#3a35c0', p: '#d5dcea', i: '#75829c', t: '#12a294', y: '#e79a10', b: '#2f6fe4', s: '#c9d4ea', w: '#1b1430', text: '#1b1430', soft: '#525d73', link: '#4540cf' },
@@ -49,7 +49,7 @@ const G = {}; const add = (chars, hex) => [...chars].forEach((c, i) => { G[c] = 
 add('0123456789', '3E5149453E 00427F4000 7249494946 2141494D33 1814127F10 2745454539 3C4A494931 4121110907 3649494936 464949291E')
 add('ABCDEFGHIJKLMNOPQRSTUVWXYZ', '7C1211127C 7F49494936 3E41414122 7F4141413E 7F49494941 7F09090901 3E41415173 7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F021C027F 7F0408107F 3E4141413E 7F09090906 3E4151215E 7F09192946 2649494932 03017F0103 3F4040403F 1F2040201F 3F4038403F 6314081463 0304780403 6159494D43')
 add('abcdefghijklmnopqrstuvwxyz', '2054547840 7F28444438 3844444428 384444287F 3854545418 00087E0902 18A4A49C78 7F08040478 00447D4000 2040403D00 7F10284400 00417F4000 7C04780478 7C08040478 3844444438 FC18242418 18242418FC 7C08040408 4854545424 04043F4424 3C4040207C 1C2040201C 3C4030403C 4428102844 4C9090907C 4464544C44')
-add(".-!", '0000606000 0808080808 00005F0000')
+add('.-!+', '0000606000 0808080808 00005F0000 08083E0808')
 export function word(s) { // -> { w, dots: [x, y][] }
   const dots = []; let w = 0
   for (const c of s) { if (c === ' ') { w += 3; continue } const cols = [...(G[c] ?? G['-'])]; while (!cols[0]) cols.shift(); while (!cols.at(-1)) cols.pop(); cols.forEach((b, i) => { for (let y = 0; y < 8; y++) if (b >> y & 1) dots.push([w + i, y]) }); w += cols.length + 1 }
